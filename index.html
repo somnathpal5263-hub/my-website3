@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07140e">
+<title>ECOGEN — AI Community Action Agent</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--bg:#07140e;--panel:#10251a;--green:#a6f5b9;--muted:#a1b7a7;--white:#f2fff5;--line:#ffffff20}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 80% 10%,#23643c55,transparent 40%),radial-gradient(ellipse at 5% 75%,#164e3544,transparent 40%)}
+nav{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;background:#07140eea;backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.logo{font:700 25px 'Space Grotesk';letter-spacing:2px;color:var(--green)}
+.logo span{color:white}
+button{font-family:inherit;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.1)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.music,.secondary{background:#193c2a;color:var(--green);border:1px solid #a6f5b955;padding:11px 15px;border-radius:9px}
+.hero{padding:75px 8% 60px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--green);font-weight:800;margin-bottom:18px}
+h1{font:700 clamp(43px,6vw,76px)/1.08 'Space Grotesk';letter-spacing:-3px}
+h1 span{color:var(--green)}
+p{line-height:1.8}
+.muted{color:var(--muted)}
+.hero p{max-width:570px;margin:22px 0;color:var(--muted)}
+.primary{background:var(--green);color:#082014;border:0;padding:14px 22px;border-radius:9px;font-weight:800}
+.heroimg{height:340px;border-radius:24px;background:linear-gradient(0deg,#07140eaa,transparent),url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1000') center/cover;position:relative;box-shadow:0 25px 70px #0008}
+.imglabel{position:absolute;bottom:20px;left:20px;background:#07140edb;padding:15px;border-radius:12px}
+.imglabel b{color:var(--green)}
+section{padding:42px 8%}
+.heading{font:700 33px 'Space Grotesk';margin-bottom:12px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:25px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card,.panel{background:linear-gradient(145deg,#142d20,#0b1d14);border:1px solid var(--line);border-radius:17px;padding:22px}
+.card{transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:#a6f5b977}
+.emoji{font-size:28px}
+.card h3{font:600 17px 'Space Grotesk';margin:12px 0}
+.card p{font-size:12px;color:var(--muted)}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel h3{font:600 20px 'Space Grotesk';margin-bottom:15px}
+label{display:block;font-size:12px;color:var(--muted);margin:15px 0 7px}
+input,textarea{width:100%;background:#07160f;color:white;border:1px solid #ffffff26;border-radius:9px;padding:13px;font:14px 'DM Sans';outline:none}
+textarea{height:100px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--green)}
+.full{width:100%;margin-top:18px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}
+.metric{background:#07170f;border-radius:11px;padding:13px;min-width:0}
+.metric small{color:var(--muted);font-size:9px}
+.metric strong{display:block;color:var(--green);font:700 20px 'Space Grotesk';margin-top:8px;overflow-wrap:anywhere}
+.bar{height:5px;background:#284434;border-radius:8px;margin:13px 0;overflow:hidden}
+.bar div{height:100%;width:0;background:var(--green);transition:width .35s}
+.log{background:#06130d;padding:14px;border-radius:10px;color:var(--green);font:11px/2 monospace;min-height:145px;max-height:220px;overflow:auto;white-space:pre-wrap}
+.result{background:#07170f;border:1px solid var(--line);padding:17px;border-radius:12px;margin-top:13px}
+.result h4{color:var(--green);margin-bottom:9px}
+.result p{font-size:13px;color:#c6d8cb;white-space:pre-wrap;overflow-wrap:anywhere}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.hidden{display:none!important}
+.status{font-size:11px;color:var(--green);margin:12px 0}
+.pill{display:inline-block;border:1px solid #a6f5b955;color:var(--green);border-radius:99px;padding:5px 9px;font-size:10px;margin:0 5px 7px 0}
+footer{text-align:center;padding:38px 15px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media(max-width:750px){
+.hero{grid-template-columns:1fr;padding-top:48px}
+.heroimg{height:240px}
+.workspace{grid-template-columns:1fr}
+.grid{grid-template-columns:1fr}
+section{padding:34px 6%}
+h1{letter-spacing:-2px}
+}
+</style>
+</head>
+<body>
+<nav>
+<div class="logo">ECO<span>GEN.</span></div>
+<button class="music" id="music" onclick="toggleMusic()">♫ Music OFF</button>
+</nav>
+
+<header class="hero">
+<div>
+<div class="eyebrow">INTELLIGENCE FOR A BETTER PLANET</div>
+<h1>Think greener.<br><span>Act smarter.</span></h1>
+<p>ECOGEN is an AI-powered community action agent. It understands a mission, retrieves relevant guidance, researches environmental conditions and prepares a practical plan for human review.</p>
+<button class="primary" onclick="document.getElementById('workspace').scrollIntoView()">Launch your agent ↗</button>
+</div>
+<div class="heroimg">
+<div class="imglabel"><b>01 / PLANET FIRST</b><br><small>Technology meets sustainability.</small></div>
+</div>
+</header>
+
+<section>
+<div class="eyebrow">OUR PURPOSE</div>
+<div class="heading">Technology that creates impact.</div>
+<div class="sub">Designed for volunteers, communities and a greener future.</div>
+<div class="grid">
+<div class="card"><div class="emoji">🌳</div><h3>Greener communities</h3><p>Plan neighbourhood cleanups, tree-care and awareness activities.</p></div>
+<div class="card"><div class="emoji">🌤️</div><h3>Live intelligence</h3><p>Retrieve weather and air-quality information from public data services.</p></div>
+<div class="card"><div class="emoji">🤝</div><h3>Human-approved action</h3><p>Turn research into useful deliverables without silently publishing or sending anything.</p></div>
+</div>
+</section>
+
+<section id="workspace">
+<div class="eyebrow">02 / AGENT WORKSPACE</div>
+<div class="heading">Give your agent a mission.</div>
+<div class="sub">The agent can call approved research tools and retrieve relevant knowledge before preparing its response.</div>
+<div class="workspace">
+<div class="panel">
+<h3>✳ Mission input</h3>
+<label>COMMUNITY USER / ROLE</label>
+<input id="person" value="Community volunteer">
+<label>CITY OR LOCATION</label>
+<input id="city" placeholder="e.g. Kolkata">
+<label>YOUR TASK</label>
+<textarea id="task">Plan a neighbourhood park cleanup and tree planting event this week.</textarea>
+<label>MANUAL TIME REQUIRED (MINUTES)</label>
+<input id="manual" type="number" min="1" max="10080" value="45">
+<button class="primary full" id="launchBtn" onclick="runAgent()">Execute AI agent →</button>
+<div style="margin-top:22px;font-size:12px;display:flex;justify-content:space-between">
+<span>Execution progress</span><b id="percent">0%</b>
+</div>
+<div class="bar"><div id="bar"></div></div>
+<div class="log" id="log">ECOGEN INITIALISED
+Waiting for user mission...</div>
+</div>
+
+<div class="panel">
+<h3>◈ Agent intelligence</h3>
+<div>
+<span class="pill" id="aiStatus">AI: checking</span>
+<span class="pill" id="toolStatus">Tools: ready</span>
+<span class="pill" id="ragStatus">Knowledge: local RAG</span>
+</div>
+<div class="metrics">
+<div class="metric"><small>TEMPERATURE</small><strong id="temp">--</strong></div>
+<div class="metric"><small>RAIN CHANCE</small><strong id="rain">--</strong></div>
+<div class="metric"><small>US AQI</small><strong id="aqi">--</strong></div>
+</div>
+<div class="result"><h4>Mission status</h4><p id="summary">Your research and final deliverable will appear here.</p></div>
+<div id="final" class="hidden">
+<div class="result"><h4>✦ AI action plan</h4><p id="plan"></p></div>
+<div class="result">
+<h4>📋 Community notice</h4><p id="notice"></p>
+<div class="actions">
+<button class="primary" onclick="approve()">Approve & copy notice</button>
+<button class="secondary" onclick="runAgent()">Run again</button>
+</div>
+<p id="approval" class="status"></p>
+</div>
+<div class="result"><h4>Knowledge retrieved</h4><p id="knowledge"></p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="eyebrow">03 / TRUST & TRANSPARENCY</div>
+<div class="heading">An agent that checks its work.</div>
+<div class="grid">
+<div class="card"><div class="emoji">🧠</div><h3>Understand & plan</h3><p>The AI interprets the task and creates a sequence of steps.</p></div>
+<div class="card"><div class="emoji">🔎</div><h3>Use tools & retrieve</h3><p>Server-side functions fetch environmental data and relevant local guidance.</p></div>
+<div class="card"><div class="emoji">🛡️</div><h3>Verify & ask</h3><p>Output checks run before a human chooses to copy the proposed notice.</p></div>
+</div>
+</section>
+
+<section>
+<div class="eyebrow">04 / QUALITY CONTROL</div>
+<div class="heading">Built-in evaluation lab.</div>
+<div class="sub">Run automated checks against the backend and its safety rules.</div>
+<div class="panel">
+<button class="primary" onclick="evaluateAgent()">Run evaluation tests</button>
+<div class="result"><h4 id="evalTitle">Awaiting evaluation</h4><p id="eval">Tests check validation, knowledge retrieval, safe action boundaries and response structure.</p></div>
+</div>
+</section>
+
+<section>
+<div class="eyebrow">05 / PROJECT DOCUMENTATION</div>
+<div class="heading">The mission behind ECOGEN.</div>
+<div class="panel">
+<p class="muted" id="readme">ECOGEN — AI Community Action Agent
+
+AI: OpenAI Responses API (server-side).
+TOOLS: Open-Meteo geocoding, weather and air quality.
+RAG: Local environmental/community guidance knowledge base.
+SAFETY: No automatic sending, booking, payments, deletion or publishing.
+HUMAN CONTROL: User approves before copying a community notice.
+LIMITATION: Weather and air quality are estimates/data feeds; verify local conditions and permissions.</p>
+<button class="secondary" onclick="copyReadme()">Copy README text</button>
+</div>
+</section>
+
+<footer>
+<div class="logo">ECO<span>GEN.</span></div>
+<p>One intelligent action. A better tomorrow.</p>
+<p>AI-assisted · Open-Meteo · Human-approved workflow</p>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let last=null,busy=false,approved=false;
+
+function log(s){
+$("log").textContent+="\n> "+s;
+$("log").scrollTop=$("log").scrollHeight;
+}
+function progress(n){
+$("percent").textContent=n+"%";
+$("bar").style.width=n+"%";
+}
+function setMetric(id,v){
+$(id).textContent=v==null?"N/A":v;
+}
+
+async function runAgent(){
+if(busy)return;
+const person=$("person").value.trim();
+const city=$("city").value.trim();
+const task=$("task").value.trim();
+const manual=Number($("manual").value);
+
+if(!person||!city||!task||!Number.isFinite(manual)||manual<1||manual>10080){
+alert("Enter a role, city, task and a time from 1 to 10080 minutes.");
+return;
+}
+
+busy=true;last=null;approved=false;
+$("launchBtn").disabled=true;
+$("final").classList.add("hidden");
+$("approval").textContent="";
+$("summary").textContent="Agent is working...";
+$("log").textContent="NEW MISSION RECEIVED";
+progress(5);
+
+const steps=[
+"Sending mission securely to backend",
+"Retrieving relevant community knowledge",
+"Researching weather and air-quality data",
+"AI is reasoning over tool results",
+"Checking response and safety boundaries"
+];
+
+let ticker=0;
+const timer=setInterval(()=>{
+ticker=Math.min(90,ticker+7);
+progress(ticker);
+if(steps.length)log(steps.shift());
+},850);
+
+try{
+const r=await fetch("/api/agent",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({person,city,task,manualMinutes:manual})
+});
+
+const data=await r.json();
+if(!r.ok)throw Error(data.error||"Agent request failed");
+
+last=data;
+clearInterval(timer);
+progress(100);
+
+setMetric("temp",data.environment?.temperature==null?null:data.environment.temperature+"°C");
+setMetric("rain",data.environment?.rainProbability==null?null:data.environment.rainProbability+"%");
+setMetric("aqi",data.environment?.aqi);
+
+$("aiStatus").textContent="AI: "+(data.aiUsed?"connected":"fallback");
+$("toolStatus").textContent="Tools: "+(data.environment?.available?"used":"partial");
+$("ragStatus").textContent="Knowledge: "+(data.knowledge?.length?"retrieved":"no match");
+
+$("summary").textContent=data.summary||"Agent finished.";
+$("plan").textContent=data.plan||data.answer||"No plan returned.";
+$("notice").textContent=data.notice||"No notice returned.";
+
+$("knowledge").textContent=(data.knowledge||[])
+.map(x=>"• "+x.title+"\n"+x.text)
+.join("\n\n")||"No matching knowledge entries.";
+
+$("final").classList.remove("hidden");
+log("SUCCESS: Response verified. No external message was sent or published.");
+
+}catch(e){
+clearInterval(timer);
+progress(0);
+log("SAFE FAILURE: "+e.message);
+$("summary").textContent="Agent stopped: "+e.message;
+}finally{
+clearInterval(timer);
+busy=false;
+$("launchBtn").disabled=false;
+}
+}
+
+async function approve(){
+if(!last||approved)return;
+if(!confirm("Approve copying this draft? Nothing will be sent or published."))return;
+
+try{
+await navigator.clipboard.writeText(last.notice);
+approved=true;
+$("approval").textContent="✓ Approved. Draft copied locally; no external action was taken.";
+}catch(e){
+$("approval").textContent="Clipboard unavailable. Select the notice and copy it manually.";
+}
+}
+
+async function evaluateAgent(){
+$("evalTitle").textContent="Running tests...";
+$("eval").textContent="Contacting backend.";
+
+try{
+const r=await fetch("/api/evaluate");
+const d=await r.json();
+if(!r.ok)throw Error(d.error||"Evaluation failed");
+
+$("evalTitle").textContent=d.passed+"/"+d.total+" tests passed";
+$("eval").textContent=d.tests.map(t=>(t.pass?"PASS ✓ ":"FAIL ✗ ")+t.name).join("\n")+"\n\nThese are software checks, not proof of real-world environmental accuracy.";
+}catch(e){
+$("evalTitle").textContent="Evaluation unavailable";
+$("eval").textContent=e.message+"\nMake sure the backend server is running.";
+}
+}
+
+function copyReadme(){
+navigator.clipboard?.writeText($("readme").textContent)
+.then(()=>alert("README copied."))
+.catch(()=>alert("Clipboard unavailable."));
+}
+
+let audio=null,timer=null,musicOn=false;
+
+function toggleMusic(){
+if(!musicOn){
+try{
+audio=new(window.AudioContext||window.webkitAudioContext)();
+let notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23],i=0;
+function play(){
+let o=audio.createOscillator(),g=audio.createGain();
+o.type="sine";
+o.frequency.value=notes[i++%notes.length];
+g.gain.setValueAtTime(.0001,audio.currentTime);
+g.gain.exponentialRampToValueAtTime(.018,audio.currentTime+.2);
+g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+1.4);
+o.connect(g);g.connect(audio.destination);
+o.start();o.stop(audio.currentTime+1.5);
+}
+play();
+timer=setInterval(play,1500);
+musicOn=true;
+$("music").textContent="♫ Music ON";
+}catch(e){alert("Audio is not supported.");}
+}else{
+clearInterval(timer);
+audio?.close();
+audio=null;
+musicOn=false;
+$("music").textContent="♫ Music OFF";
+}
+}
+</script>
+</body>
+</html>
